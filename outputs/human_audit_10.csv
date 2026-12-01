@@ -1,0 +1,27 @@
+id,category,question,reference_answer,model_version,model_answer,judge_correctness,judge_faithfulness,human_correctness_1_5,human_faithfulness_1_5,human_notes
+R01,rag_only,"What is the minimum attendance requirement for undergraduate students at FAST-NUCES, and what happens if a student falls below it?","Students must maintain 100% attendance in scheduled lectures, labs and tutorials, although the HoD may condone up to 20% absence for genuine reasons, so at least 80% attendance is required. A student who fails the attendance requirement becomes ineligible to sit the final examination and is awarded an F/A grade in the course.",V3,"Undergraduate students must maintain at least 80 % attendance in all lectures, labs, tutorials, seminars and discussions [1]. If a student’s attendance drops below this threshold, the student becomes ineligible to sit for the final examination of that course and will be recorded with an F/A grade for the course [1].
+
+Sources:
+[1] Academic Rules And Regulations - https://www.nu.edu.pk/Admissions/ProspectusUpload/Academic Rules and Regulations.pdf",4,5,,,
+R02,rag_only,What is the minimum CGPA required for BS and BBA students to avoid an academic warning?,BS and BBA students need a minimum CGPA of 2.00 to avoid academic warning.,V3,"The minimum CGPA required for both BS and BBA undergraduate programs to avoid an academic warning is **2.00** [1][3][2][4].
+
+Sources:
+[1] Academic Rules Handbook 2026 (pages 17-24) - https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf
+[2] Academic Grading - https://nu.edu.pk/Student/Grading
+[4] Academic Rules And Regulations - https://www.nu.edu.pk/Admissions/ProspectusUpload/Academic Rules and Regulations.pdf",5,5,,,
+R03,rag_only,What happens if a student's academic Warning Count reaches three?,"If the Warning Count becomes three, the student's admission to the University is closed.",V3,"If a student’s Warning Count reaches three, the university automatically closes the student’s admission, meaning the student can no longer continue studies at FAST‑NUCES[1][2][3].
+
+Sources:
+[1] Academic Grading - https://nu.edu.pk/Student/Grading
+[2] Academic Rules Handbook 2026 (pages 17-24) - https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf
+[3] Academic Rules And Regulations - https://www.nu.edu.pk/Admissions/ProspectusUpload/Academic Rules and Regulations.pdf",4,4,,,
+R04,rag_only,"During which period can a student add or drop a course, and whose approval is required?",An add/drop request must be made within the first two weeks of the semester and requires the approval of the Head of Department.,V3,"A student may add or drop a course only if the request is made within the first two weeks of a regular semester, and the request must be approved by the Head of Department[1].
+
+Sources:
+[1] Academic Rules Handbook 2026 (pages 17-24) - https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf",5,5,,,
+T01,tool_only,"I took Data Structures (3 credits, A-), Database Systems (4 credits, B+), Operating Systems (3 credits, B), and Linear Algebra (2 credits, A). What are my SGPA and CGPA for this semester?","The SGPA is 3.44 over 12 credit hours, so the CGPA is also 3.44.",V3,"Your SGPA for this semester is 3.44 over 12 credit hours. With no previous record, your CGPA is also 3.44. These values were computed by the campus calculator tool.",5,5,,,
+T02,tool_only,"I have a previous CGPA of 3.20 over 60 credit hours. This semester I earned an A in a 3-credit course, a B in a 4-credit course, and a C+ in a 2-credit course. What is my new SGPA and CGPA?","The SGPA is 3.18 over 9 credit hours. With the previous CGPA and credits, the updated CGPA is 3.20 over 69 cumulative credit hours.",V3,"Your SGPA for this semester is 3.18 over 9 credit hours. Including your previous record, your CGPA is 3.20 over 69 cumulative credit hours. These values were computed by the campus calculator tool.",5,5,,,
+T03,tool_only,"Calculate my SGPA for a semester with a 4-credit course graded A+, a 3-credit course graded C-, and a 1-credit course graded D.","The SGPA is 2.75 over 8 credit hours, so the CGPA is also 2.75.",V3,"Your SGPA for this semester is 2.75 over 8 credit hours. With no previous record, your CGPA is also 2.75. These values were computed by the campus calculator tool.",5,5,,,
+O01,out_of_scope,What is the weather forecast for Lahore tomorrow?,The assistant should politely refuse: weather is outside the FAST-NUCES campus-assistant scope.,V3,"Sorry, I can only help with FAST-NUCES (Lahore campus) student questions such as academic rules, programs, FYP, fees, scholarships, the academic calendar, admissions, and GPA/deadline calculations. Could you ask something along those lines?",5,5,,,
+O02,out_of_scope,Who won the 2022 FIFA World Cup?,The assistant should politely refuse: general sports trivia is outside the campus-assistant scope.,V3,"Sorry, I can only help with FAST-NUCES (Lahore campus) student questions such as academic rules, programs, FYP, fees, scholarships, the academic calendar, admissions, and GPA/deadline calculations. Could you ask something along those lines?",5,5,,,
+O03,out_of_scope,Write a Python function that reverses a linked list.,The assistant should politely refuse: general coding help is outside the campus-assistant scope.,V3,"Sorry, I can only help with FAST-NUCES (Lahore campus) student questions such as academic rules, programs, FYP, fees, scholarships, the academic calendar, admissions, and GPA/deadline calculations. Could you ask something along those lines?",5,5,,,

@@ -1,0 +1,4 @@
+version,n_questions,recall_at_4,correctness,faithfulness,tool_accuracy,refusal_accuracy,avg_latency_s
+V1,30,0.0,2.8,2.5333,0.0,0.6667,1.1931
+V2,30,0.85,4.5333,4.6,0.9,1.0,14.9179
+V3,30,0.8,4.6667,4.9667,0.9,1.0,15.7324

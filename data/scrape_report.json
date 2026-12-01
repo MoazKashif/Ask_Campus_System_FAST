@@ -1,0 +1,104 @@
+{
+  "https://nu.edu.pk/Student/Grading": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 4617
+  },
+  "https://nu.edu.pk/Student/Calender": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 1834
+  },
+  "https://nu.edu.pk/Student/dvp": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 665
+  },
+  "https://nu.edu.pk/Student/Conduct": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 6620
+  },
+  "https://nu.edu.pk/public/downloads/Academic-Rules-Undergrad-Aug-2023.pdf": {
+    "status": "THIN",
+    "required": true,
+    "docs": 1,
+    "chars": 116
+  },
+  "https://nu.edu.pk/Student/FinancialRules": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 4282
+  },
+  "https://nu.edu.pk/University/Policies": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 3882
+  },
+  "https://nu.edu.pk/Admissions/Schedule": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 724
+  },
+  "https://nu.edu.pk/Admissions/HowToApply": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 4619
+  },
+  "https://nu.edu.pk/Admissions/EligibilityCriteria": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 17854
+  },
+  "https://nu.edu.pk/Degree-Programs": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 2343
+  },
+  "https://nu.edu.pk/Admissions/Scholarship": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 5188
+  },
+  "https://nu.edu.pk/Admissions/TestPattern": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 657
+  },
+  "https://nu.edu.pk/Admissions/FeeStructure": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 3539
+  },
+  "https://nu.edu.pk/Admissions/FAQ": {
+    "status": "ok",
+    "required": true,
+    "docs": 1,
+    "chars": 9331
+  },
+  "https://nu.edu.pk/Student/RulesUndergrad": {
+    "status": "DROPPED",
+    "required": false,
+    "docs": 1,
+    "chars": 41
+  },
+  "https://nu.edu.pk/Admissions/Prospectus": {
+    "status": "ok",
+    "required": false,
+    "docs": 1,
+    "chars": 590
+  }
+}
