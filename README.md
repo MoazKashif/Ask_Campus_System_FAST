@@ -1,8 +1,9 @@
 # AskAgent — FAST-NUCES Lahore Campus Assistant
 
 Agentic RAG assistant for **Option 1, Track 1 (Campus Assistant)** of AI4009 Generative AI.
-It answers student questions from the scraped FAST‑NUCES corpus, computes GPA/CGPA and academic
-deadlines with deterministic Python tools, refuses out-of-scope questions, verifies its own
+It answers student questions from the scraped FAST‑NUCES corpus — academic policy, programs, FYP, fees,
+scholarships, the academic calendar, admissions, faculty/staff profiles, news and research labs — computes
+GPA/CGPA and academic deadlines with deterministic Python tools, refuses out-of-scope questions, verifies its own
 answers, and adds **Corrective RAG (CRAG — Yan et al., 2024)** as the Part C paper extension.
 
 ## Stack
@@ -61,6 +62,12 @@ python -m src.evaluate
 # 7. Launch the UI
 streamlit run app.py
 ```
+
+> If the embedding model is already in the local Hugging Face cache, `src/ingest.py` loads it with
+> `local_files_only=True` and skips Hub revalidation entirely, so startup cannot stall on
+> `429 Too Many Requests` retries. `HF_HUB_OFFLINE`/`TRANSFORMERS_OFFLINE` are set as well; set them to
+> `0` *and* remove the cached snapshot to force a fresh online download (add `HF_TOKEN` in `.env` to
+> avoid anonymous rate limits).
 
 ## Design
 

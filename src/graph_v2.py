@@ -39,9 +39,10 @@ TOP_K = 4
 MAX_VERIFY_RETRIES = 2
 
 ABSTAIN_MESSAGE = "I do not have enough information in the university documents to answer this."
-REFUSAL_MESSAGE = ("Sorry, I can only help with FAST-NUCES (Lahore campus) student questions such as "
-                   "academic rules, programs, FYP, fees, scholarships, the academic calendar, "
-                   "admissions, and GPA/deadline calculations. Could you ask something along those lines?")
+REFUSAL_MESSAGE = ("Sorry, I can only help with FAST-NUCES (Lahore campus) questions covered by the "
+                   "university documents: academic rules, programs, FYP, fees, scholarships, the academic "
+                   "calendar, admissions, faculty/staff profiles, and GPA/deadline calculations. "
+                   "Could you ask something along those lines?")
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "outputs"
@@ -165,10 +166,12 @@ def format_context(chunks: list[dict], max_chars: int = 1400) -> str:
 # --------------------------------------------------------------------------------------
 # Router agent
 # --------------------------------------------------------------------------------------
-ROUTER_SYSTEM = """You are the router of AskAgent, a campus assistant for FAST-NUCES (Lahore campus) students.
+ROUTER_SYSTEM = """You are the router of AskAgent, a campus assistant for FAST-NUCES (Lahore campus).
 Documents cover: academic rules (attendance, warning/probation, withdrawal, repeat, summer, freeze),
 grading scale, degree programs and credit requirements, FYP rules and deadlines, admission policy and
-schedule, fee structure and refund policy, scholarships, academic calendar, code of conduct, QEC.
+schedule, fee structure and refund policy, scholarships, academic calendar, code of conduct, QEC,
+news and events, research labs, and the faculty/staff directory (names, titles, departments, emails,
+degrees, research areas).
 Tools: (1) GPA/CGPA calculator, (2) academic date calculator (days/weeks elapsed, within a deadline window).
 
 Choose exactly one route:
@@ -208,8 +211,12 @@ def _looks_campus_related(question: str) -> bool:
         return False
     campus = ("fast", "nu.edu", "campus", "student", "semester", "course", "hostel", "program",
               "university", "fee", "admission", "fyp", "cgpa", "gpa", "credit", "exam",
-              "attendance", "scholarship", "lahore", "degree", "transcript")
-    return any(marker in low for marker in campus)
+              "attendance", "scholarship", "lahore", "degree", "transcript", "faculty", "professor",
+              "lecturer", "instructor", "dr.", "phd", "hod", "department", "research lab", "staff")
+    if any(marker in low for marker in campus):
+        return True
+    # Person queries often name a title without any other campus keyword ("Who is Dr Maryam Bashir?").
+    return bool(re.search(r"\b(dr|prof)\.?\s+[a-z]", low))
 
 
 def router_agent(state: AgentState) -> dict:
@@ -470,21 +477,28 @@ def tool_agent(state: AgentState) -> dict:
 # --------------------------------------------------------------------------------------
 # Answer + verifier agent
 # --------------------------------------------------------------------------------------
-ANSWER_SYSTEM = f"""You are AskAgent, a campus assistant for FAST-NUCES (Lahore campus) students.
+ANSWER_SYSTEM = f"""You are AskAgent, a campus assistant for FAST-NUCES (Lahore campus) students, faculty and staff.
 Answer ONLY from the numbered CONTEXT passages and the TOOL RESULTS provided.
+Scope:
+- Anything the passages state is in scope: academic rules, programs, FYP, admissions, fees, calendar,
+  scholarships, QEC, news and events, research labs, and the faculty/staff directory (name, title,
+  department, email, degrees, research areas).
 Rules:
 - EVERY sentence that states a fact from the passages MUST end with its passage number, e.g. [1] or [2][3].
   An answer without citation markers is invalid.
+- For a person, report exactly what the passages state. If passages disagree on a title or role (different
+  editions/dates), report both and prefer the most recent document, citing both.
 - State TOOL RESULTS numbers exactly as computed and say they were computed by the campus calculator tool.
 - If TOOL RESULTS contain a computed result, you MUST report it. Do not abstain when a tool result answers the
   calculation; combine it with the policy rule from the context when available.
-- If passages disagree (different years/editions), say so and prefer the most recent document date, citing both.
 - Policy rules are often negative ("students are not allowed to ..."). Report the rule exactly as written:
   never turn a prohibition into a permission and never add exceptions that the passages do not state.
 - If the CONTEXT only covers a related topic (for example freezing, add/drop or warning when the question
   asks about withdrawal), state that the documents do not answer the question instead of inferring a rule.
 - Do not assume facts the question does not state (for example, do not assume the student is in the first semester).
-- If neither the context nor the tool results contain the answer, reply with exactly: {ABSTAIN_MESSAGE}
+- Never substitute a similar detail for a missing one (for example, do not give an email when a personal phone
+  number was asked for). If the context and tool results do not contain the answer, reply with exactly:
+  {ABSTAIN_MESSAGE}
 - Be concise (at most about 150 words). Do NOT write a sources list; it is appended automatically.
 - Never use outside knowledge."""
 

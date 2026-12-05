@@ -13,22 +13,75 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
 import chromadb
 import tiktoken
-from langchain_huggingface import HuggingFaceEmbeddings
+
+EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+def _hub_cache_dir() -> Path:
+    for var in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE"):
+        value = os.getenv(var)
+        if value:
+            return Path(value)
+    return Path(os.getenv("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub"
+
+
+def _embedding_model_is_cached() -> bool:
+    """True when a complete snapshot of EMBED_MODEL is already on disk."""
+    repo_dir = _hub_cache_dir() / ("models--" + EMBED_MODEL.replace("/", "--"))
+    for snapshot in (repo_dir / "snapshots").glob("*"):
+        has_weights = ((snapshot / "model.safetensors").is_file()
+                       or (snapshot / "pytorch_model.bin").is_file())
+        if (snapshot / "config.json").is_file() and has_weights:
+            return True
+    return False
+
+
+def _prefer_cached_embedding_model() -> bool:
+    """Load the embedding model from the local cache instead of the Hub.
+
+    huggingface_hub revalidates optional files (adapter_config,
+    processor_config, ...) on every model load.  On a rate-limited connection
+    those checks return 429 and delay startup for minutes even though the
+    weights are already cached.  When a local snapshot exists, enable offline
+    mode *before* huggingface_hub is imported so the cache is used directly;
+    without a snapshot the app stays online and downloads normally.
+    """
+    if not _embedding_model_is_cached():
+        return False
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+    return True
+
+
+# Load .env first so HF_TOKEN / HF_HUB_OFFLINE from the project file are honoured.
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:  # python-dotenv is optional when only the embedder is used
+    pass
+
+# Belt and braces: even if huggingface_hub was imported earlier (so the env vars above are
+# too late), passing local_files_only=True to SentenceTransformer keeps this model offline.
+LOCAL_ONLY = _prefer_cached_embedding_model()
+
+from langchain_huggingface import HuggingFaceEmbeddings  # noqa: E402 - must follow env setup
 
 CHROMA_DIR = "./chroma_db"
 COLLECTION_NAME = "lhr_nuces_docs"
-EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 @lru_cache(maxsize=1)
 def get_embedder() -> HuggingFaceEmbeddings:
     return HuggingFaceEmbeddings(
         model_name=EMBED_MODEL,
+        model_kwargs={"local_files_only": True} if LOCAL_ONLY else {},
         encode_kwargs={"normalize_embeddings": True},
     )
 

@@ -46,9 +46,12 @@ class ChunkGrades(BaseModel):
 
 GRADER_SYSTEM = """You grade retrieved passages for a university campus assistant.
 For each passage decide whether it contains information that directly helps answer the QUESTION.
-Mark relevant=true when the passage states the rule, date, fee, program fact or policy needed.
-Mark relevant=false for off-topic passages, faculty profiles, news, navigation text, or passages that merely
-repeat a keyword without answering the question. Be strict. Return one grade per passage number."""
+Mark relevant=true when the passage states a rule, date, fee, program fact, policy, faculty/staff detail
+(name, title, department, email, degrees, research area) or campus fact needed by the question.
+Mark relevant=false for passages on a different topic, navigation text, or passages that merely repeat a
+keyword without answering the question. A faculty profile IS relevant when the question asks about a person
+or the faculty; it is irrelevant only for unrelated policy questions. Be strict. Return one grade per
+passage number."""
 
 REWRITE_SYSTEM = """You rewrite a student's question into a precise search query for official university
 policy documents. Use formal academic-policy vocabulary (e.g. "course withdrawal deadline", "tuition fee
